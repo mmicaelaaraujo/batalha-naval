@@ -3,120 +3,100 @@ package telas;
 import java.awt.Color;
 import java.awt.Dimension;
 import java.awt.Font;
+import java.awt.GraphicsEnvironment;
 import java.awt.GridBagConstraints;
 import java.awt.GridBagLayout;
 import java.awt.Insets;
+import java.awt.Rectangle;
 import javax.swing.*;
 
 public class TelaEscolhaNivel extends JFrame {
-    
-    // Cores gerais:
-    /* Para definir as cores, utilize o recurso RGB */
+
+    // Cores gerais
     Color azulFundo = new Color(177, 165, 252);
     Color azulTexto = new Color(75, 61, 168);
     Color azulBotao = new Color(92, 75, 205);
 
-    // Fontes gerais:
+    // Fontes gerais
     Font fonteTitulo = new Font("SansSerif", Font.BOLD, 48);
     Font fonteBotao = new Font("SansSerif", Font.PLAIN, 16);
     Font fonteTexto = new Font("SansSerif", Font.PLAIN, 32);
 
-    //Componentes: 
+    // Componentes
     JLabel lblTitulo = new JLabel("Batalha Naval");
     JLabel lblEscolha = new JLabel("Escolha um nível: ");
     JButton btnFacil = new JButton("Fácil");
     JButton btnIntermediario = new JButton("Intermediário");
-    JButton btnDificil = new JButton("Díficil");
+    JButton btnDificil = new JButton("Difícil");
     JButton btnVoltar = new JButton("Voltar");
 
     public TelaEscolhaNivel() {
+
         JPanel painel = new JPanel(new GridBagLayout());
-        GridBagConstraints regras = new GridBagConstraints();
         painel.setBackground(azulFundo);
+
+        GridBagConstraints regras = new GridBagConstraints();
         regras.fill = GridBagConstraints.NONE;
-        regras.insets = new Insets (10, 10, 10, 10);
-
-        //Adição dos componentes da janela:
+        regras.insets = new Insets(10, 10, 10, 10);
         regras.gridx = 0;
-        regras.gridy = 0;
-        painel.add(lblTitulo, regras);
 
-        regras.gridx = 0;
-        regras.gridy = 1;
-        painel.add(lblEscolha, regras);
-
-        btnFacil.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0;
-        regras.gridy = 2;
-        painel.add(btnFacil, regras);
-
-        btnIntermediario.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0;
-        regras.gridy = 3;
-        painel.add(btnIntermediario, regras);
-
-        btnDificil.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0;
-        regras.gridy = 4;
-        painel.add(btnDificil, regras);
-
-        btnVoltar.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0;
-        regras.gridy = 5;
-        painel.add(btnVoltar, regras);
-
-        setTitle("Batalha Naval");
-        setSize(800, 900);
-        setLocationRelativeTo(null);
-
-        //Personalização dos componentes
+        // Personalização dos componentes
         lblTitulo.setFont(fonteTitulo);
         lblTitulo.setForeground(azulTexto);
         lblEscolha.setFont(fonteTexto);
         lblEscolha.setForeground(azulTexto);
-        btnFacil.setBackground(azulBotao);
-        btnFacil.setFont(fonteBotao);
-        btnFacil.setForeground(Color.WHITE);
-        btnIntermediario.setBackground(azulBotao);
-        btnIntermediario.setFont(fonteBotao);
-        btnIntermediario.setForeground(Color.WHITE);
-        btnDificil.setBackground(azulBotao);
-        btnDificil.setFont(fonteBotao);
-        btnDificil.setForeground(Color.WHITE);
-        btnVoltar.setBackground(azulBotao);
-        btnVoltar.setFont(fonteBotao);
-        btnVoltar.setForeground(Color.WHITE);
-        
-        btnFacil.setFocusPainted(false);
-        btnIntermediario.setFocusPainted(false);
-        btnDificil.setFocusPainted(false);
-        btnVoltar.setFocusPainted(false);
 
-        // Componente que adiciona e estiliza a borda do botão
-        btnFacil.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-        btnIntermediario.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-        btnDificil.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-        btnVoltar.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
+        estilizarBotao(btnFacil);
+        estilizarBotao(btnIntermediario);
+        estilizarBotao(btnDificil);
+        estilizarBotao(btnVoltar);
 
+        // Adição dos componentes
+        regras.gridy = 0; painel.add(lblTitulo, regras);
+        regras.gridy = 1; painel.add(lblEscolha, regras);
+        regras.gridy = 2; painel.add(btnFacil, regras);
+        regras.gridy = 3; painel.add(btnIntermediario, regras);
+        regras.gridy = 4; painel.add(btnDificil, regras);
+        regras.gridy = 5; painel.add(btnVoltar, regras);
+
+        // Ações dos botões
         btnFacil.addActionListener(e -> {
-        new TelaJogo(1);
-        dispose();
+            new TelaJogo(1);
+            dispose();
         });
         btnIntermediario.addActionListener(e -> {
-        new TelaJogo(2);
-        dispose();
+            new TelaJogo(2);
+            dispose();
         });
         btnDificil.addActionListener(e -> {
-        new TelaJogo(3);
-        dispose();
+            new TelaJogo(3);
+            dispose();
         });
         btnVoltar.addActionListener(e -> {
-        new TelaRegras();
-        dispose();
+            new TelaRegras();
+            dispose();
         });
 
+        // Configurações da janela (limitadas ao tamanho da tela)
+        Rectangle area = GraphicsEnvironment
+            .getLocalGraphicsEnvironment().getMaximumWindowBounds();
+
+        setTitle("Batalha Naval");
+        setSize(Math.min(900, area.width), Math.min(1000, area.height));
+        setLocationRelativeTo(null);
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+
         getContentPane().add(painel);
         setVisible(true);
+    }
+
+    // Aplica o mesmo estilo a todos os botões da tela
+    private void estilizarBotao(JButton botao) {
+        botao.setPreferredSize(new Dimension(150, 50));
+        botao.setBackground(azulBotao);
+        botao.setFont(fonteBotao);
+        botao.setForeground(Color.WHITE);
+        botao.setFocusPainted(false);
+        botao.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
     }
 }
