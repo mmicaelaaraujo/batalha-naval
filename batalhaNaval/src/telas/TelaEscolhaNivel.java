@@ -1,4 +1,3 @@
-package telas;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -9,7 +8,7 @@ import java.awt.Insets;
 import javax.swing.*;
 
 public class TelaEscolhaNivel extends JFrame {
-    
+
     // Cores gerais:
     /* Para definir as cores, utilize o recurso RGB */
     Color azulFundo = new Color(177, 165, 252);
@@ -21,7 +20,7 @@ public class TelaEscolhaNivel extends JFrame {
     Font fonteBotao = new Font("SansSerif", Font.PLAIN, 16);
     Font fonteTexto = new Font("SansSerif", Font.PLAIN, 32);
 
-    //Componentes: 
+    // Componentes:
     JLabel lblTitulo = new JLabel("Batalha Naval");
     JLabel lblEscolha = new JLabel("Escolha um nível: ");
     JButton btnFacil = new JButton("Fácil");
@@ -34,9 +33,9 @@ public class TelaEscolhaNivel extends JFrame {
         GridBagConstraints regras = new GridBagConstraints();
         painel.setBackground(azulFundo);
         regras.fill = GridBagConstraints.NONE;
-        regras.insets = new Insets (10, 10, 10, 10);
+        regras.insets = new Insets(10, 10, 10, 10);
 
-        //Adição dos componentes da janela:
+        // Adição dos componentes da janela:
         regras.gridx = 0;
         regras.gridy = 0;
         painel.add(lblTitulo, regras);
@@ -69,7 +68,7 @@ public class TelaEscolhaNivel extends JFrame {
         setSize(800, 900);
         setLocationRelativeTo(null);
 
-        //Personalização dos componentes
+        // Personalização dos componentes
         lblTitulo.setFont(fonteTitulo);
         lblTitulo.setForeground(azulTexto);
         lblEscolha.setFont(fonteTexto);
@@ -86,7 +85,7 @@ public class TelaEscolhaNivel extends JFrame {
         btnVoltar.setBackground(azulBotao);
         btnVoltar.setFont(fonteBotao);
         btnVoltar.setForeground(Color.WHITE);
-        
+
         btnFacil.setFocusPainted(false);
         btnIntermediario.setFocusPainted(false);
         btnDificil.setFocusPainted(false);
@@ -99,20 +98,20 @@ public class TelaEscolhaNivel extends JFrame {
         btnVoltar.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
 
         btnFacil.addActionListener(e -> {
-        new TelaJogo(1);
-        dispose();
+            new TelaJogo(1);
+            dispose();
         });
         btnIntermediario.addActionListener(e -> {
-        new TelaJogo(2);
-        dispose();
+            new TelaJogo(2);
+            dispose();
         });
         btnDificil.addActionListener(e -> {
-        new TelaJogo(3);
-        dispose();
+            new TelaJogo(3);
+            dispose();
         });
         btnVoltar.addActionListener(e -> {
-        new TelaRegras();
-        dispose();
+            new TelaRegras();
+            dispose();
         });
 
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);

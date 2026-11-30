@@ -1,4 +1,3 @@
-package telas;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -31,14 +30,14 @@ public class TelaJogo extends JFrame {
     JLabel lblTiros = new JLabel();
     JLabel lblMensagem = new JLabel(" ");
     JButton[][] botoes;
-    
+
     Partida partida;
     int tamanho;
 
     // Construtor
 
     public TelaJogo() {
-        this (1);
+        this(1);
     }
 
     public TelaJogo(int nivel) {
@@ -48,11 +47,9 @@ public class TelaJogo extends JFrame {
         partida = new Partida(nivel);
         tamanho = partida.getTabuleiro().getTamanho();
 
-
         // Criação da matriz de botões
 
         botoes = new JButton[tamanho][tamanho];
-        
 
         // Painel principal
 
@@ -94,8 +91,7 @@ public class TelaJogo extends JFrame {
         // Criando o tabuleiro
 
         JPanel tabuleiro = new JPanel(
-            new GridLayout(tamanho, tamanho, 4, 4)
-        );
+                new GridLayout(tamanho, tamanho, 4, 4));
 
         tabuleiro.setBackground(azulFundo);
 
@@ -115,8 +111,7 @@ public class TelaJogo extends JFrame {
                 botao.setFocusPainted(false);
 
                 botao.setBorder(
-                    BorderFactory.createLineBorder(Color.WHITE, 2)
-                );
+                        BorderFactory.createLineBorder(Color.WHITE, 2));
 
                 // Ação de cada casa do tabuleiro
 
@@ -188,61 +183,58 @@ public class TelaJogo extends JFrame {
         }
 
         JButton botao = botoes[linha][coluna];
-            botao.setEnabled(false);
+        botao.setEnabled(false);
 
         if (resultado == ResultadoTiro.AGUA) {
 
-        botao.setText("~");
-        botao.setBackground(Color.GRAY);
-        lblMensagem.setText("Tiro na água!");
+            botao.setText("~");
+            botao.setBackground(Color.GRAY);
+            lblMensagem.setText("Tiro na água!");
 
-    } else {
-
-        String nome = partida.getTabuleiro().getEmbarcacaoEm(linha, coluna).getNome();
-
-        botao.setText("X");
-        botao.setBackground(Color.RED);
-
-        if (resultado == ResultadoTiro.AFUNDOU) {
-            lblMensagem.setText("Você afundou o " + nome + "!");
         } else {
-            lblMensagem.setText("Acertou um " + nome + "!");
+
+            String nome = partida.getTabuleiro().getEmbarcacaoEm(linha, coluna).getNome();
+
+            botao.setText("X");
+            botao.setBackground(Color.RED);
+
+            if (resultado == ResultadoTiro.AFUNDOU) {
+                lblMensagem.setText("Você afundou o " + nome + "!");
+            } else {
+                lblMensagem.setText("Acertou um " + nome + "!");
+            }
+        }
+
+        atualizarTiros();
+
+        if (partida.getEstado() == Partida.Estado.VITORIA) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Parabéns! Você encontrou todas as embarcações!",
+                    "Vitória",
+                    JOptionPane.INFORMATION_MESSAGE);
+
+            bloquearTabuleiro();
+
+        } else if (partida.getEstado() == Partida.Estado.DERROTA) {
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Seus tiros acabaram! Você perdeu!",
+                    "Fim de jogo",
+                    JOptionPane.INFORMATION_MESSAGE);
+
+            bloquearTabuleiro();
         }
     }
-
-    atualizarTiros();
-
-    if (partida.getEstado() == Partida.Estado.VITORIA) {
-
-        JOptionPane.showMessageDialog(
-            this,
-            "Parabéns! Você encontrou todas as embarcações!",
-            "Vitória",
-            JOptionPane.INFORMATION_MESSAGE
-        );
-
-        bloquearTabuleiro();
-
-    } else if (partida.getEstado() == Partida.Estado.DERROTA) {
-
-        JOptionPane.showMessageDialog(
-            this,
-            "Seus tiros acabaram! Você perdeu!",
-            "Fim de jogo",
-            JOptionPane.INFORMATION_MESSAGE
-        );
-
-        bloquearTabuleiro();
-    }
-}
 
     // Atualiza a quantidade de tiros
 
     public void atualizarTiros() {
 
         lblTiros.setText(
-            "Tiros restantes: " + partida.getTirosRestantes()
-        );
+                "Tiros restantes: " + partida.getTirosRestantes());
 
     }
 

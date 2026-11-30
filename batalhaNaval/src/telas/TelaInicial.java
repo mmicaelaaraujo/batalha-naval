@@ -1,4 +1,3 @@
-package telas;
 
 import java.awt.Color;
 import java.awt.Dimension;
@@ -9,7 +8,6 @@ import java.awt.Insets;
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 import javax.swing.*;
-
 
 public class TelaInicial extends JFrame {
 
@@ -25,7 +23,7 @@ public class TelaInicial extends JFrame {
     Font fonteTitulo = new Font("SansSerif", Font.BOLD, 48);
     Font fonteDescricao = new Font("SansSerif", Font.PLAIN, 24);
     Font fonteBotao = new Font("SansSerif", Font.PLAIN, 16);
-    
+
     // Componentes:
     JLabel lblTitulo = new JLabel("Batalha Naval");
     JLabel lblDescricao = new JLabel("Encontre todas as embarcações antes que seus tiros acabem!");
@@ -33,8 +31,9 @@ public class TelaInicial extends JFrame {
     JButton btnSair = new JButton("Sair");
 
     public TelaInicial() {
-        // Adição de painel para a utilização do GridBagLayout. 
-        // Essa funcionalidade permite a configuração geral dos elementos da janela, de forma simples e mantendo a responsividade.
+        // Adição de painel para a utilização do GridBagLayout.
+        // Essa funcionalidade permite a configuração geral dos elementos da janela, de
+        // forma simples e mantendo a responsividade.
         JPanel painel = new JPanel(new GridBagLayout());
         GridBagConstraints regras = new GridBagConstraints();
 
@@ -44,28 +43,28 @@ public class TelaInicial extends JFrame {
         regras.insets = new Insets(10, 10, 10, 10);
 
         // Adição dos componentes da janela:
-        regras.gridx = 0; 
+        regras.gridx = 0;
         regras.gridy = 0;
         painel.add(lblTitulo, regras);
 
-        regras.gridx = 0; 
+        regras.gridx = 0;
         regras.gridy = 1;
         painel.add(lblDescricao, regras);
 
         btnIniciar.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0; 
+        regras.gridx = 0;
         regras.gridy = 2;
-        painel.add(btnIniciar, regras);  
-        
+        painel.add(btnIniciar, regras);
+
         btnSair.setPreferredSize(new Dimension(150, 50));
-        regras.gridx = 0; 
+        regras.gridx = 0;
         regras.gridy = 3;
         painel.add(btnSair, regras);
 
         setTitle("Batalha Naval");
         setSize(900, 1000);
         setLocationRelativeTo(null);
-        
+
         // Personalização dos componentes:
 
         lblTitulo.setFont(fonteTitulo);
@@ -77,7 +76,7 @@ public class TelaInicial extends JFrame {
         btnIniciar.setBackground(azulBotao);
         btnIniciar.setFont(fonteBotao);
         btnIniciar.setForeground(Color.WHITE);
-        
+
         btnSair.setBackground(azulBotao);
         btnSair.setFont(fonteBotao);
         btnSair.setForeground(Color.WHITE);
@@ -88,15 +87,14 @@ public class TelaInicial extends JFrame {
         // Componente que adiciona e estiliza a borda do botão
         btnIniciar.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
         btnSair.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-        
 
         btnIniciar.addActionListener(new ActionListener() {
-        @Override
+            @Override
             public void actionPerformed(ActionEvent e) {
-                new TelaRegras(); 
-                dispose();      
-    }
-});
+                new TelaRegras();
+                dispose();
+            }
+        });
         btnSair.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
@@ -106,6 +104,6 @@ public class TelaInicial extends JFrame {
 
         getContentPane().add(painel);
         setVisible(true);
-        
+
     }
 }

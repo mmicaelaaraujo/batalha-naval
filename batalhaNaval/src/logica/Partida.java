@@ -1,9 +1,10 @@
 //	Nivel escolhido, quantidade de tiros, registro de jogadas e condicoes de vitoria e derrota.
-package logica;
 
 public class Partida {
-    
-    public enum Estado {EM_ANDAMENTO, VITORIA, DERROTA}
+
+    public enum Estado {
+        EM_ANDAMENTO, VITORIA, DERROTA
+    }
 
     private Tabuleiro tabuleiro;
     private int tirosRestantes;
@@ -18,10 +19,11 @@ public class Partida {
         } else if (nivel == 2) {
             tirosRestantes = 35;
         } else {
-            tirosRestantes = 40;    
+            tirosRestantes = 40;
         }
-        
+
     }
+
     public ResultadoTiro atirar(int linha, int coluna) {
         if (estado != Estado.EM_ANDAMENTO) {
             return ResultadoTiro.REPETIDA;
@@ -56,4 +58,3 @@ public class Partida {
         return estado;
     }
 }
-
