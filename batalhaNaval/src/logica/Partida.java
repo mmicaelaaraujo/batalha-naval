@@ -31,19 +31,19 @@ public class Partida {
 
         ResultadoTiro resultado = (ResultadoTiro) tabuleiro.atirar(linha, coluna);
 
-        if (resultado == ResultadoTiro.REPETIDA) {
+            if (resultado == ResultadoTiro.REPETIDA) {
+                return resultado;
+            }
+
+            tirosRestantes--;
+
+            if (tabuleiro.todosAfundados()) {
+                estado = Estado.VITORIA;
+            } else if (tirosRestantes == 0) {
+                estado = Estado.DERROTA;
+            }
+
             return resultado;
-        }
-
-        tirosRestantes--;
-
-        if (tabuleiro.todosAfundados()) {
-            estado = Estado.VITORIA;
-        } else if (tirosRestantes == 0) {
-            estado = Estado.DERROTA;
-        }
-
-        return resultado;
     }
 
     public Tabuleiro getTabuleiro() {
