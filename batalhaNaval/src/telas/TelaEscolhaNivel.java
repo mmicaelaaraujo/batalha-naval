@@ -46,18 +46,24 @@ public class TelaEscolhaNivel extends JFrame {
         lblEscolha.setFont(fonteTexto);
         lblEscolha.setForeground(azulTexto);
 
-        estilizarBotao(btnFacil);
-        estilizarBotao(btnIntermediario);
-        estilizarBotao(btnDificil);
-        estilizarBotao(btnVoltar);
+        PadraoNatalino.estilizarBotao(btnFacil, 150, 50);
+        PadraoNatalino.estilizarBotao(btnIntermediario, 150, 50);
+        PadraoNatalino.estilizarBotao(btnDificil, 150, 50);
+        PadraoNatalino.estilizarBotao(btnVoltar, 150, 50);
 
         // Adição dos componentes
-        regras.gridy = 0; painel.add(lblTitulo, regras);
-        regras.gridy = 1; painel.add(lblEscolha, regras);
-        regras.gridy = 2; painel.add(btnFacil, regras);
-        regras.gridy = 3; painel.add(btnIntermediario, regras);
-        regras.gridy = 4; painel.add(btnDificil, regras);
-        regras.gridy = 5; painel.add(btnVoltar, regras);
+        regras.gridy = 0;
+        painel.add(lblTitulo, regras);
+        regras.gridy = 1;
+        painel.add(lblEscolha, regras);
+        regras.gridy = 2;
+        painel.add(btnFacil, regras);
+        regras.gridy = 3;
+        painel.add(btnIntermediario, regras);
+        regras.gridy = 4;
+        painel.add(btnDificil, regras);
+        regras.gridy = 5;
+        painel.add(btnVoltar, regras);
 
         // Ações dos botões
         btnFacil.addActionListener(e -> {
@@ -79,7 +85,7 @@ public class TelaEscolhaNivel extends JFrame {
 
         // Configurações da janela (limitadas ao tamanho da tela)
         Rectangle area = GraphicsEnvironment
-            .getLocalGraphicsEnvironment().getMaximumWindowBounds();
+                .getLocalGraphicsEnvironment().getMaximumWindowBounds();
 
         setTitle("Batalha Naval");
         setSize(Math.min(900, area.width), Math.min(1000, area.height));
@@ -90,13 +96,4 @@ public class TelaEscolhaNivel extends JFrame {
         setVisible(true);
     }
 
-    // Aplica o mesmo estilo a todos os botões da tela
-    private void estilizarBotao(JButton botao) {
-        botao.setPreferredSize(new Dimension(150, 50));
-        botao.setBackground(azulBotao);
-        botao.setFont(fonteBotao);
-        botao.setForeground(Color.WHITE);
-        botao.setFocusPainted(false);
-        botao.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-    }
 }

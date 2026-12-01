@@ -16,9 +16,11 @@ public class TelaRegras extends JFrame {
     Color azulTexto = PadraoNatalino.DOURADO_TEXTO;
     Color azulBotao = PadraoNatalino.VERDE_BOTAO;
 
-    Font fonteTitulo = new Font("SansSerif", Font.BOLD, 38);
-    Font fonteDescricao = new Font("SansSerif", Font.PLAIN, 16);
-    Font fonteBotao = new Font("SansSerif", Font.PLAIN, 16);
+    // Fontes gerais
+    Font fonteTitulo    = PadraoNatalino.titulo(38);
+    Font fonteDescricao = PadraoNatalino.texto(16);
+    Font fonteBotao     = PadraoNatalino.texto(16);
+
 
     JLabel lblRegras = new JLabel("Regras do Jogo:");
     JLabel lblTopico1 = criarTopico("O objetivo do jogo é encontrar todas as embarcações antes que seus tiros acabem.");
