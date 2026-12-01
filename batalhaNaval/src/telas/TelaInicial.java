@@ -19,14 +19,15 @@ public class TelaInicial extends JFrame {
 
 
     // Fontes gerais
-    Font fonteTitulo = new Font("SansSerif", Font.BOLD, 48);
-    Font fonteDescricao = new Font("SansSerif", Font.PLAIN, 24);
-    Font fonteBotao = new Font("SansSerif", Font.PLAIN, 16);
+    Font fonteTitulo    = PadraoNatalino.titulo(48);
+    Font fonteDescricao = PadraoNatalino.texto(24);
+    Font fonteBotao     = PadraoNatalino.texto(16);
+
 
     // Componentes
-    JLabel lblTitulo = new JLabel("Batalha Naval");
+    JLabel lblTitulo = new JLabel("❄ Batalha Naval de Natal ❄");
     JLabel lblDescricao = new JLabel("<html><body style='width:650px; text-align:center'>"
-            + "Encontre todas as embarcações antes que seus tiros acabem!</body></html>");
+            + "Encontre toda a frota natalina antes que seus tiros na neve acabem!</body></html>");
     JButton btnIniciar = new JButton("Iniciar");
     JButton btnSair = new JButton("Sair");
 

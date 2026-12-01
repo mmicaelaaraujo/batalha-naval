@@ -46,10 +46,10 @@ public class TelaEscolhaNivel extends JFrame {
         lblEscolha.setFont(fonteTexto);
         lblEscolha.setForeground(azulTexto);
 
-        estilizarBotao(btnFacil);
-        estilizarBotao(btnIntermediario);
-        estilizarBotao(btnDificil);
-        estilizarBotao(btnVoltar);
+        PadraoNatalino.estilizarBotao(btnFacil, 150, 50);
+        PadraoNatalino.estilizarBotao(btnIntermediario, 150, 50);
+        PadraoNatalino.estilizarBotao(btnDificil, 150, 50);
+        PadraoNatalino.estilizarBotao(btnVoltar, 150, 50);
 
         // Adição dos componentes
         regras.gridy = 0; painel.add(lblTitulo, regras);
@@ -92,11 +92,4 @@ public class TelaEscolhaNivel extends JFrame {
 
     // Aplica o mesmo estilo a todos os botões da tela
     private void estilizarBotao(JButton botao) {
-        botao.setPreferredSize(new Dimension(150, 50));
-        botao.setBackground(azulBotao);
-        botao.setFont(fonteBotao);
-        botao.setForeground(Color.WHITE);
-        botao.setFocusPainted(false);
-        botao.setBorder(BorderFactory.createLineBorder(Color.WHITE, 3));
-    }
 }
