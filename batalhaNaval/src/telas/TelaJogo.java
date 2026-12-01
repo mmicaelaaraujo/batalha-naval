@@ -20,11 +20,11 @@ import logica.ResultadoTiro;
 
 public class TelaJogo extends JFrame {
 
-    // Cores gerais
-    Color azulFundo = new Color(177, 165, 252);
-    Color azulTexto = new Color(75, 61, 168);
-    Color azulBotao = new Color(92, 75, 205);
-    Color azulAgua = new Color(120, 190, 240);
+    // Cores gerais (Tema Natalino)
+    Color azulFundo = PadraoNatalino.VERMELHO_FUNDO;
+    Color azulTexto = PadraoNatalino.DOURADO_TEXTO;
+    Color azulBotao = PadraoNatalino.VERDE_BOTAO;
+    Color azulAgua  = PadraoNatalino.AGUA_GELADA;
 
     // Fontes
     Font fonteTitulo = new Font("SansSerif", Font.BOLD, 32);
@@ -187,6 +187,7 @@ public class TelaJogo extends JFrame {
             @Override
             public void actionPerformed(ActionEvent e) {
 
+                new TelaInicial();
                 dispose();
 
             }

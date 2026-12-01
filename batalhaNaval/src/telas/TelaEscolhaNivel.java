@@ -12,10 +12,10 @@ import javax.swing.*;
 
 public class TelaEscolhaNivel extends JFrame {
 
-    // Cores gerais
-    Color azulFundo = new Color(177, 165, 252);
-    Color azulTexto = new Color(75, 61, 168);
-    Color azulBotao = new Color(92, 75, 205);
+    // Cores gerais (Tema Natalino)
+    Color azulFundo = PadraoNatalino.VERMELHO_FUNDO;
+    Color azulTexto = PadraoNatalino.DOURADO_TEXTO;
+    Color azulBotao = PadraoNatalino.VERDE_BOTAO;
 
     // Fontes gerais
     Font fonteTitulo = new Font("SansSerif", Font.BOLD, 48);
