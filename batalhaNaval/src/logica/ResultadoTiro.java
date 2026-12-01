@@ -1,3 +1,4 @@
+package logica;
 
 public enum ResultadoTiro {
     REPETIDA, AGUA, ACERTOU, AFUNDOU

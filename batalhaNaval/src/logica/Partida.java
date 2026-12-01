@@ -1,5 +1,6 @@
-//	Nivel escolhido, quantidade de tiros, registro de jogadas e condicoes de vitoria e derrota.
+package logica;
 
+//Nivel escolhido, quantidade de tiros, registro de jogadas e condicoes de vitoria e derrota.
 public class Partida {
 
     public enum Estado {
