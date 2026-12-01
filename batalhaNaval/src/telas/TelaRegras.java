@@ -12,9 +12,9 @@ import javax.swing.*;
 
 public class TelaRegras extends JFrame {
 
-    Color azulFundo = new Color(177, 165, 252);
-    Color azulTexto = new Color(75, 61, 168);
-    Color azulBotao = new Color(92, 75, 205);
+    Color azulFundo = PadraoNatalino.VERMELHO_FUNDO;
+    Color azulTexto = PadraoNatalino.DOURADO_TEXTO;
+    Color azulBotao = PadraoNatalino.VERDE_BOTAO;
 
     Font fonteTitulo = new Font("SansSerif", Font.BOLD, 38);
     Font fonteDescricao = new Font("SansSerif", Font.PLAIN, 16);
